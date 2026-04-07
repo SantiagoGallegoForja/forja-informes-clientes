@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forja &mdash; Informes de Seguridad</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        :root { --forja:#1e3a5f; --accent:#2563eb; --bg:#f8fafc; --card:#fff; --border:#e2e8f0; --text:#1e293b; --text-light:#64748b; --critical:#dc2626; --high:#ea580c; --medium:#ca8a04; --low:#16a34a; }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+        .hero { background: linear-gradient(135deg, #0f172a 0%, var(--forja) 50%, #1e40af 100%); color:white; padding:80px 24px 60px; text-align:center; }
+        .hero .logo { font-size:14px; font-weight:600; letter-spacing:4px; text-transform:uppercase; opacity:.6; margin-bottom:24px; }
+        .hero h1 { font-size:36px; font-weight:700; margin-bottom:12px; }
+        .hero p { font-size:16px; opacity:.7; max-width:600px; margin:0 auto; font-weight:300; line-height:1.7; }
+        .cards { max-width:1000px; margin:-40px auto 60px; padding:0 24px; display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:24px; }
+        .client-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:32px; transition:transform .2s, box-shadow .2s; position:relative; overflow:hidden; text-decoration:none; color:var(--text); display:block; }
+        .client-card:hover { transform:translateY(-4px); box-shadow:0 12px 40px rgba(0,0,0,.08); }
+        .client-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; }
+        .card-crit::before { background:var(--critical); }
+        .card-high::before { background:var(--high); }
+        .card-med::before { background:var(--accent); }
+        .client-card h2 { font-size:20px; font-weight:700; margin-bottom:4px; }
+        .client-card .url { font-size:13px; color:var(--accent); margin-bottom:16px; display:block; }
+        .client-card .platform { display:inline-block; font-size:11px; background:#f1f5f9; color:var(--text-light); padding:3px 10px; border-radius:12px; font-weight:500; margin-bottom:16px; }
+        .client-card .stats { display:flex; gap:12px; margin-bottom:16px; }
+        .stat { text-align:center; flex:1; padding:8px 0; background:#f8fafc; border-radius:8px; }
+        .stat .n { font-size:20px; font-weight:700; display:block; }
+        .stat .l { font-size:10px; color:var(--text-light); text-transform:uppercase; letter-spacing:.5px; }
+        .stat-c .n { color:var(--critical); } .stat-h .n { color:var(--high); } .stat-m .n { color:var(--medium); } .stat-l .n { color:var(--low); }
+        .client-card .desc { font-size:13px; color:var(--text-light); line-height:1.6; margin-bottom:16px; }
+        .btn { display:inline-flex; align-items:center; gap:6px; background:var(--forja); color:white; padding:10px 20px; border-radius:8px; font-size:13px; font-weight:600; text-decoration:none; transition:background .2s; }
+        .btn:hover { background:var(--accent); }
+        .footer { text-align:center; padding:40px 24px; color:var(--text-light); font-size:12px; border-top:1px solid var(--border); }
+        .footer .fn { font-weight:700; color:var(--forja); font-size:14px; }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <div class="logo">Forja &mdash; Ciberseguridad</div>
+        <h1>Informes de Seguridad Web</h1>
+        <p>Evaluaciones de seguridad realizadas para organizaciones del sector salud en Colombia. Cada informe documenta hallazgos obtenidos mediante informaci&oacute;n de acceso p&uacute;blico.</p>
+    </div>
+
+    <div class="cards">
+
+        <a href="oncologos.html" class="client-card card-crit">
+            <h2>Onc&oacute;logos del Occidente</h2>
+            <span class="url">oncologosdeloccidente.com</span>
+            <span class="platform">WordPress 4.9 &bull; Grupo Zentria</span>
+            <div class="stats">
+                <div class="stat stat-c"><span class="n">5</span><span class="l">Cr&iacute;ticos</span></div>
+                <div class="stat stat-h"><span class="n">5</span><span class="l">Altos</span></div>
+                <div class="stat stat-m"><span class="n">4</span><span class="l">Medios</span></div>
+                <div class="stat stat-l"><span class="n">3</span><span class="l">Bajos</span></div>
+            </div>
+            <div class="desc">Situaci&oacute;n cr&iacute;tica: plataforma y servidor fuera de soporte, datos de pacientes oncol&oacute;gicos expuestos, listado de archivos abierto al p&uacute;blico.</div>
+            <span class="btn">Ver informe &#8594;</span>
+        </a>
+
+        <a href="idime.html" class="client-card card-crit">
+            <h2>IDIME S.A.</h2>
+            <span class="url">idime.com.co</span>
+            <span class="platform">WordPress 6.3 &bull; SiteGround</span>
+            <div class="stats">
+                <div class="stat stat-c"><span class="n">4</span><span class="l">Cr&iacute;ticos</span></div>
+                <div class="stat stat-h"><span class="n">5</span><span class="l">Altos</span></div>
+                <div class="stat stat-m"><span class="n">4</span><span class="l">Medios</span></div>
+                <div class="stat stat-l"><span class="n">3</span><span class="l">Bajos</span></div>
+            </div>
+            <div class="desc">Cuentas de administrador visibles sin verificaci&oacute;n en dos pasos, 102 archivos internos descargables, documentos de empleados expuestos.</div>
+            <span class="btn">Ver informe &#8594;</span>
+        </a>
+
+        <a href="cuidarte.html" class="client-card card-med">
+            <h2>Cuidarte Tu Salud</h2>
+            <span class="url">cuidartetusalud.com</span>
+            <span class="platform">Wix &bull; Thunderbolt</span>
+            <div class="stats">
+                <div class="stat stat-c"><span class="n">2</span><span class="l">Cr&iacute;ticos</span></div>
+                <div class="stat stat-h"><span class="n">3</span><span class="l">Altos</span></div>
+                <div class="stat stat-m"><span class="n">4</span><span class="l">Medios</span></div>
+                <div class="stat stat-l"><span class="n">1</span><span class="l">Bajo</span></div>
+            </div>
+            <div class="desc">Tokens de autenticaci&oacute;n internos expuestos, pol&iacute;tica de acceso abierta que permite lectura desde sitios externos, cookies inseguras.</div>
+            <span class="btn">Ver informe &#8594;</span>
+        </a>
+
+    </div>
+
+    <div class="footer">
+        <div class="fn">Forja &mdash; Ciberseguridad</div>
+        <p style="margin-top:8px;">Informes confidenciales &bull; Abril 2026<br>Todos los hallazgos fueron obtenidos mediante informaci&oacute;n de acceso p&uacute;blico.</p>
+    </div>
+
+</body>
+</html>

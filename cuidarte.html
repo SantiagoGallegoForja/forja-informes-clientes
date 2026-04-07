@@ -18,10 +18,23 @@
         .intro{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;margin-bottom:24px;font-size:14px;color:var(--text-light)}.intro h3{color:var(--text);margin-bottom:8px;font-size:16px}
         .note-box{background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:24px 28px;margin-bottom:24px}.note-box h3{color:#0369a1;margin-bottom:8px}
         .footer{text-align:center;padding:32px;color:var(--text-light);font-size:12px;margin-top:40px;border-top:1px solid var(--border)}.footer .forja-name{font-weight:700;color:var(--forja);font-size:14px}
+        .nav{background:#fff;border-bottom:1px solid #e2e8f0;padding:12px 24px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100;flex-wrap:wrap}
+        .nav a{font-size:13px;color:var(--text-light);text-decoration:none;padding:6px 14px;border-radius:8px;font-weight:500;transition:all .15s}
+        .nav a:hover{background:#f1f5f9;color:var(--text)}
+        .nav a.active{background:var(--forja);color:#fff}
+        .nav .brand{font-weight:700;color:var(--forja);font-size:14px;letter-spacing:1px;margin-right:auto}
         @media(max-width:700px){.summary{grid-template-columns:repeat(2,1fr)}}
+        @media print{.nav{display:none}}
     </style>
 </head>
 <body>
+<div class="nav">
+    <span class="brand">FORJA</span>
+    <a href="index.html">Inicio</a>
+    <a href="idime.html">IDIME</a>
+    <a href="oncologos.html">Onc&oacute;logos</a>
+    <a href="cuidarte.html" class="active">Cuidarte</a>
+</div>
 <div class="page">
 
     <div class="report-header">

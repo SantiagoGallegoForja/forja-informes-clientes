@@ -74,10 +74,22 @@
         .footer .forja-name { font-weight: 700; color: var(--forja); font-size: 14px; }
 
         @media (max-width: 700px) { .summary { grid-template-columns: repeat(2, 1fr); } .meta-row { gap: 16px; } }
-        @media print { body { font-size: 12px; } .page { padding: 0; } }
+        .nav{background:#fff;border-bottom:1px solid #e2e8f0;padding:12px 24px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100;flex-wrap:wrap}
+        .nav a{font-size:13px;color:var(--text-light);text-decoration:none;padding:6px 14px;border-radius:8px;font-weight:500;transition:all .15s}
+        .nav a:hover{background:#f1f5f9;color:var(--text)}
+        .nav a.active{background:var(--forja);color:#fff}
+        .nav .brand{font-weight:700;color:var(--forja);font-size:14px;letter-spacing:1px;margin-right:auto}
+        @media print { body { font-size: 12px; } .page { padding: 0; } .nav{display:none} }
     </style>
 </head>
 <body>
+<div class="nav">
+    <span class="brand">FORJA</span>
+    <a href="index.html">Inicio</a>
+    <a href="idime.html" class="active">IDIME</a>
+    <a href="oncologos.html">Onc&oacute;logos</a>
+    <a href="cuidarte.html">Cuidarte</a>
+</div>
 <div class="page">
 
     <div class="report-header">
