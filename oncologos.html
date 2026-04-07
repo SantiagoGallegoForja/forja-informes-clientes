@@ -14,7 +14,6 @@
         .finding{border:1px solid var(--border);border-radius:10px;margin-bottom:16px;overflow:hidden}.finding:last-child{margin-bottom:0}.finding-head{padding:16px 20px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}.finding-body{padding:0 20px 20px;color:var(--text-light);font-size:14px;line-height:1.7}.finding-body p{margin-bottom:10px}
         .sev{font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}.sev-critical{background:var(--critical-bg);color:var(--critical);border:1px solid var(--critical-border)}.sev-high{background:var(--high-bg);color:var(--high);border:1px solid var(--high-border)}.sev-medium{background:var(--medium-bg);color:var(--medium);border:1px solid var(--medium-border)}.sev-low{background:var(--low-bg);color:var(--low);border:1px solid var(--low-border)}
         .f-crit{border-left:4px solid var(--critical)}.f-high{border-left:4px solid var(--high)}.f-med{border-left:4px solid var(--medium)}.f-low{border-left:4px solid var(--low)}
-        .rec{background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:14px 18px;margin-top:8px;font-size:13px;color:#0c4a6e}.rec strong{color:#0369a1}
         .intro{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;margin-bottom:24px;font-size:14px;color:var(--text-light)}.intro h3{color:var(--text);margin-bottom:8px;font-size:16px}
         .alert-box{background:#fef2f2;border:2px solid #fecaca;border-radius:12px;padding:24px 28px;margin-bottom:24px}.alert-box h3{color:var(--critical);margin-bottom:8px}
         .footer{text-align:center;padding:32px;color:var(--text-light);font-size:12px;margin-top:40px;border-top:1px solid var(--border)}.footer .forja-name{font-weight:700;color:var(--forja);font-size:14px}
@@ -75,7 +74,6 @@
                 <div class="finding-head"><span class="sev sev-critical">Cr&iacute;tico</span> La plataforma del sitio web est&aacute; completamente fuera de soporte de seguridad</div>
                 <div class="finding-body">
                     <p>El sitio utiliza <strong>WordPress versi&oacute;n 4.9</strong>, que lleva aproximadamente <strong>20 versiones de atraso</strong> respecto a la versi&oacute;n actual. Esta versi&oacute;n ya no recibe correcciones de seguridad y tiene cientos de vulnerabilidades documentadas p&uacute;blicamente. Es el equivalente a usar un Windows XP en 2026.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Actualizar WordPress a la &uacute;ltima versi&oacute;n estable (6.7.x) de forma urgente. Dada la magnitud del cambio, se recomienda hacerlo primero en un entorno de prueba.</div>
                 </div>
             </div>
 
@@ -83,7 +81,6 @@
                 <div class="finding-head"><span class="sev sev-critical">Cr&iacute;tico</span> La versi&oacute;n del lenguaje del servidor est&aacute; obsoleta y visible p&uacute;blicamente</div>
                 <div class="finding-body">
                     <p>El servidor muestra p&uacute;blicamente que utiliza <strong>PHP 7.4.33</strong>, una versi&oacute;n que dej&oacute; de recibir actualizaciones de seguridad en <strong>noviembre de 2022</strong> (hace m&aacute;s de 3 a&ntilde;os). Esto significa que cualquier vulnerabilidad descubierta desde entonces no ha sido corregida. Adem&aacute;s, al mostrar la versi&oacute;n exacta, se le facilita a un atacante saber exactamente qu&eacute; debilidades buscar.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Actualizar PHP a la versi&oacute;n 8.2 o 8.3 (con soporte activo). Ocultar la versi&oacute;n de PHP en los encabezados del servidor.</div>
                 </div>
             </div>
 
@@ -93,7 +90,6 @@
                     <p>La secci&oacute;n de comentarios del sitio web contiene <strong>m&aacute;s de 48 mensajes reales de pacientes</strong> que incluyen informaci&oacute;n personal extremadamente sensible: <strong>nombres completos, n&uacute;meros de c&eacute;dula, n&uacute;meros de celular, direcciones de correo electr&oacute;nico, diagn&oacute;sticos m&eacute;dicos</strong> (biopsias, quimioterapias, c&aacute;ncer de mama, c&aacute;ncer de pr&oacute;stata), <strong>n&uacute;meros de autorizaci&oacute;n m&eacute;dica y nombres de aseguradoras (EPS)</strong>.</p>
                     <p>Esta informaci&oacute;n es accesible para <strong>cualquier persona en Internet</strong> sin necesidad de iniciar sesi&oacute;n. Constituye una posible violaci&oacute;n de la <strong>Ley 1581 de 2012</strong> (Protecci&oacute;n de Datos Personales) y la <strong>Ley 1751 de 2015</strong> (Derecho Fundamental a la Salud).</p>
                     <p>Adicionalmente, se detectaron <strong>40 comentarios automatizados (spam)</strong> que evidencian la falta de protecci&oacute;n contra publicaciones no autorizadas.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Eliminar inmediatamente los comentarios que contengan datos personales de pacientes. Desactivar la secci&oacute;n de comentarios o implementar moderaci&oacute;n obligatoria antes de la publicaci&oacute;n. Instalar protecci&oacute;n anti-spam.</div>
                 </div>
             </div>
 
@@ -101,7 +97,6 @@
                 <div class="finding-head"><span class="sev sev-critical">Cr&iacute;tico</span> Cualquier persona puede navegar y descargar los archivos del sitio</div>
                 <div class="finding-body">
                     <p>La carpeta donde se almacenan todos los archivos subidos al sitio web tiene activado el <strong>&ldquo;listado de directorio&rdquo;</strong>. Esto significa que cualquier persona puede navegar por todas las carpetas (desde 2018 hasta 2026) y descargar cualquier archivo, incluyendo documentos internos, actas, estados financieros, y listados de medicamentos.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Desactivar inmediatamente el listado de directorios agregando <code>Options -Indexes</code> en la configuraci&oacute;n del servidor Apache.</div>
                 </div>
             </div>
 
@@ -109,7 +104,6 @@
                 <div class="finding-head"><span class="sev sev-critical">Cr&iacute;tico</span> Las cuentas de administrador del sitio son visibles p&uacute;blicamente</div>
                 <div class="finding-body">
                     <p>Se pueden consultar p&uacute;blicamente <strong>3 cuentas de usuario</strong> del sitio web, incluyendo la cuenta de administrador principal y una cuenta con el <strong>nombre real de un empleado</strong> (Jose Maldonado). La cuenta de administrador se llama simplemente &ldquo;administrador&rdquo;, lo que la convierte en un objetivo f&aacute;cil para intentos de acceso no autorizado.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Ocultar la lista de usuarios en la interfaz p&uacute;blica del sitio. Renombrar la cuenta &ldquo;administrador&rdquo; por algo no predecible. Activar verificaci&oacute;n en dos pasos para todas las cuentas.</div>
                 </div>
             </div>
 
@@ -125,7 +119,6 @@
                 <div class="finding-head"><span class="sev sev-high">Alto</span> Un canal t&eacute;cnico antiguo del sitio est&aacute; activo y permite ataques automatizados</div>
                 <div class="finding-body">
                     <p>El sitio tiene activo un canal t&eacute;cnico llamado XML-RPC con <strong>80 funciones disponibles</strong>, incluyendo funciones para subir archivos, eliminar archivos, y probar contrase&ntilde;as de forma masiva. Este canal permite que un atacante pruebe <strong>cientos de contrase&ntilde;as en una sola solicitud</strong>, multiplicando la velocidad de los intentos de acceso no autorizado.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Desactivar XML-RPC si no se utiliza activamente. Si es necesario, restringir su acceso solo a direcciones IP autorizadas.</div>
                 </div>
             </div>
 
@@ -133,7 +126,6 @@
                 <div class="finding-head"><span class="sev sev-high">Alto</span> El sitio no tiene ninguna protecci&oacute;n est&aacute;ndar de seguridad web</div>
                 <div class="finding-body">
                     <p>De las <strong>7 protecciones de seguridad est&aacute;ndar</strong> que deber&iacute;a tener un sitio web moderno, este sitio no tiene <strong>ninguna</strong>. Esto incluye: protecci&oacute;n contra conexiones inseguras, protecci&oacute;n contra enmarcado en sitios maliciosos, restricci&oacute;n de recursos externos, y protecci&oacute;n contra inyecci&oacute;n de c&oacute;digo malicioso.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Configurar todas las cabeceras de seguridad est&aacute;ndar: HSTS, CSP, X-Frame-Options, X-Content-Type-Options, X-XSS-Protection, Referrer-Policy y Permissions-Policy.</div>
                 </div>
             </div>
 
@@ -141,7 +133,6 @@
                 <div class="finding-head"><span class="sev sev-high">Alto</span> Actas del comit&eacute; de seguridad laboral descargables (3 a&ntilde;os)</div>
                 <div class="finding-body">
                     <p>Se encontraron p&uacute;blicamente accesibles <strong>m&aacute;s de 60 actas del Comit&eacute; Paritario de Seguridad y Salud en el Trabajo (COPASST)</strong> junto con m&aacute;s de <strong>40 informes de prevenci&oacute;n COVID</strong> de las sedes de Armenia y Manizales, cubriendo el periodo 2020-2022. Estos documentos pueden contener nombres de empleados, incidentes laborales, y datos de salud ocupacional.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Restringir el acceso a estos documentos. Si deben ser p&uacute;blicos por normativa, verificar que no contengan datos personales sensibles.</div>
                 </div>
             </div>
 
@@ -149,7 +140,6 @@
                 <div class="finding-head"><span class="sev sev-high">Alto</span> Estados financieros y documentos de compra de medicamentos accesibles</div>
                 <div class="finding-body">
                     <p>Se encontraron descargables sin restricci&oacute;n: los <strong>estados financieros separados a diciembre de 2024</strong>, tres a&ntilde;os de <strong>listados de medicamentos oncol&oacute;gicos</strong> con precios (2021, 2022, 2023 en formato Excel), y las <strong>invitaciones privadas de adjudicaci&oacute;n de compra</strong> correspondientes. Tambi&eacute;n est&aacute;n accesibles los t&eacute;rminos del corredor de seguros 2022-2023.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Remover los documentos financieros y de adquisiciones del sitio p&uacute;blico. Compartir estos documentos &uacute;nicamente a trav&eacute;s de canales protegidos con contrase&ntilde;a.</div>
                 </div>
             </div>
 
@@ -157,7 +147,6 @@
                 <div class="finding-head"><span class="sev sev-high">Alto</span> Un complemento del sitio expone funciones administrativas</div>
                 <div class="finding-body">
                     <p>El complemento de SEO (All in One SEO) expone funciones avanzadas que incluyen la capacidad de modificar archivos de configuraci&oacute;n del servidor, instalar o desactivar complementos, resetear configuraciones, y crear copias de seguridad. Aunque estas funciones requieren autenticaci&oacute;n, su sola exposici&oacute;n ampl&iacute;a la superficie de ataque del sitio.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Actualizar el complemento AIOSEO a su &uacute;ltima versi&oacute;n. Verificar que todas sus funciones administrativas requieran autenticaci&oacute;n estricta.</div>
                 </div>
             </div>
 
@@ -173,7 +162,6 @@
                 <div class="finding-head"><span class="sev sev-medium">Medio</span> Complementos del sitio con historial de problemas de seguridad</div>
                 <div class="finding-body">
                     <p>El sitio utiliza los complementos <em>Slider Revolution</em> y <em>Visual Composer</em>, ambos con un amplio historial de vulnerabilidades de seguridad graves. Sus directorios de archivos son visibles en el listado de carpetas del sitio.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Verificar y actualizar ambos complementos. Si no son indispensables, reemplazarlos por alternativas m&aacute;s seguras.</div>
                 </div>
             </div>
 
@@ -181,7 +169,6 @@
                 <div class="finding-head"><span class="sev sev-medium">Medio</span> La secci&oacute;n de comentarios no tiene protecci&oacute;n contra publicaciones automatizadas</div>
                 <div class="finding-body">
                     <p>Se detectaron m&aacute;s de <strong>40 comentarios generados autom&aacute;ticamente por robots</strong> (noviembre 2025), lo que confirma la ausencia de protecci&oacute;n anti-spam. Esto permite que terceros publiquen contenido no deseado, enlaces maliciosos, o intentos de ataque en el sitio.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Instalar un complemento anti-spam (como Akismet). Activar la moderaci&oacute;n manual de comentarios antes de su publicaci&oacute;n.</div>
                 </div>
             </div>
 
@@ -189,7 +176,6 @@
                 <div class="finding-head"><span class="sev sev-medium">Medio</span> Ofertas de empleo revelan estructura organizacional interna</div>
                 <div class="finding-body">
                     <p>Se encontraron publicaciones con ofertas de empleo que detallan cargos espec&iacute;ficos (Jefe de Producci&oacute;n, Director T&eacute;cnico Farmac&eacute;utico, Auxiliar de Farmacia), sedes, y estructura del &aacute;rea farmac&eacute;utica. Esta informaci&oacute;n facilita el perfilado de la organizaci&oacute;n.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Publicar ofertas de empleo a trav&eacute;s de plataformas especializadas en lugar del sitio corporativo, o limitar la informaci&oacute;n organizacional incluida.</div>
                 </div>
             </div>
 
@@ -197,7 +183,6 @@
                 <div class="finding-head"><span class="sev sev-medium">Medio</span> Un video interno de procedimientos est&aacute; accesible p&uacute;blicamente</div>
                 <div class="finding-body">
                     <p>Se encontr&oacute; un video instructivo sobre el &ldquo;Formulario de Programaci&oacute;n UDC&rdquo; (Unidad de Dispensaci&oacute;n Centralizada) accesible sin restricciones. Este tipo de material de capacitaci&oacute;n interna no deber&iacute;a estar disponible p&uacute;blicamente.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Mover los materiales de capacitaci&oacute;n a una plataforma interna con acceso controlado.</div>
                 </div>
             </div>
 

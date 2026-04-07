@@ -14,7 +14,6 @@
         .finding{border:1px solid var(--border);border-radius:10px;margin-bottom:16px;overflow:hidden}.finding:last-child{margin-bottom:0}.finding-head{padding:16px 20px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}.finding-body{padding:0 20px 20px;color:var(--text-light);font-size:14px;line-height:1.7}.finding-body p{margin-bottom:10px}
         .sev{font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}.sev-critical{background:var(--critical-bg);color:var(--critical);border:1px solid var(--critical-border)}.sev-high{background:var(--high-bg);color:var(--high);border:1px solid var(--high-border)}.sev-medium{background:var(--medium-bg);color:var(--medium);border:1px solid var(--medium-border)}.sev-low{background:var(--low-bg);color:var(--low);border:1px solid var(--low-border)}
         .f-crit{border-left:4px solid var(--critical)}.f-high{border-left:4px solid var(--high)}.f-med{border-left:4px solid var(--medium)}.f-low{border-left:4px solid var(--low)}
-        .rec{background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:14px 18px;margin-top:8px;font-size:13px;color:#0c4a6e}.rec strong{color:#0369a1}
         .intro{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;margin-bottom:24px;font-size:14px;color:var(--text-light)}.intro h3{color:var(--text);margin-bottom:8px;font-size:16px}
         .note-box{background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:24px 28px;margin-bottom:24px}.note-box h3{color:#0369a1;margin-bottom:8px}
         .footer{text-align:center;padding:32px;color:var(--text-light);font-size:12px;margin-top:40px;border-top:1px solid var(--border)}.footer .forja-name{font-weight:700;color:var(--forja);font-size:14px}
@@ -76,7 +75,6 @@
                 <div class="finding-body">
                     <p>Se encontraron <strong>74 tokens de autenticaci&oacute;n</strong> (claves internas que utiliza el sitio para comunicarse con los servicios de Wix) visibles en el c&oacute;digo fuente de la p&aacute;gina. Aunque estos tokens son generados autom&aacute;ticamente por la plataforma, su exposici&oacute;n permite a un tercero <strong>acceder a informaci&oacute;n interna del sitio</strong> como la lista de miembros registrados, publicaciones del blog con metadatos internos, y la configuraci&oacute;n de la cuenta.</p>
                     <p>Mediante estos tokens se confirm&oacute; el acceso a: la <strong>lista completa de miembros</strong> del sitio y <strong>28 publicaciones del blog con metadatos internos</strong> (identificadores, URLs privadas, y datos de configuraci&oacute;n).</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Contactar a Wix para revisar la exposici&oacute;n de tokens en el c&oacute;digo del sitio. Revisar y restringir los permisos de las APIs internas. Considerar migrar funcionalidades sensibles a una plataforma con mayor control de seguridad.</div>
                 </div>
             </div>
 
@@ -85,7 +83,6 @@
                 <div class="finding-body">
                     <p>Las interfaces de programaci&oacute;n (APIs) del sitio est&aacute;n configuradas con una pol&iacute;tica de acceso completamente abierta (CORS con <strong>comod&iacute;n *</strong>). En t&eacute;rminos pr&aacute;cticos, esto significa que <strong>cualquier sitio web malicioso</strong> puede enviar solicitudes al sitio de Cuidarte Tu Salud y leer la respuesta, incluyendo datos de usuarios y contenido privado.</p>
                     <p>Se cre&oacute; una prueba de concepto que demuestra que desde una p&aacute;gina externa se pueden <strong>obtener tokens de acceso v&aacute;lidos</strong> del sitio.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Solicitar a Wix la restricci&oacute;n de la pol&iacute;tica CORS para que solo permita solicitudes desde el dominio propio (cuidartetusalud.com). Esta es una configuraci&oacute;n que debe realizarse a nivel de plataforma.</div>
                 </div>
             </div>
 
@@ -101,7 +98,6 @@
                 <div class="finding-head"><span class="sev sev-high">Alto</span> El sitio no restringe qu&eacute; recursos externos puede cargar</div>
                 <div class="finding-body">
                     <p>El sitio carece de una pol&iacute;tica de seguridad de contenido (CSP), que es la regla que le dice al navegador qu&eacute; scripts, im&aacute;genes y recursos est&aacute; permitido cargar. Sin esta pol&iacute;tica, si un atacante logra inyectar c&oacute;digo malicioso en el sitio, el navegador lo ejecutar&aacute; sin restricciones.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Implementar una pol&iacute;tica CSP que restrinja los recursos a los dominios de confianza utilizados por el sitio.</div>
                 </div>
             </div>
 
@@ -109,7 +105,6 @@
                 <div class="finding-head"><span class="sev sev-high">Alto</span> El sitio puede ser enmarcado por p&aacute;ginas fraudulentas</div>
                 <div class="finding-body">
                     <p>Al igual que los otros sitios evaluados, este sitio carece de protecci&oacute;n contra <em>clickjacking</em>. Un tercero podr&iacute;a mostrar la p&aacute;gina de Cuidarte Tu Salud dentro de un marco invisible en un sitio malicioso, enga&ntilde;ando a los usuarios para que interact&uacute;en con elementos reales sin saberlo.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Agregar la cabecera X-Frame-Options desde la configuraci&oacute;n de Wix o solicitar su activaci&oacute;n al soporte de la plataforma.</div>
                 </div>
             </div>
 
@@ -117,7 +112,6 @@
                 <div class="finding-head"><span class="sev sev-high">Alto</span> Las cookies de sesi&oacute;n tienen una configuraci&oacute;n insegura</div>
                 <div class="finding-body">
                     <p>Las cookies de protecci&oacute;n contra falsificaci&oacute;n de solicitudes (XSRF) est&aacute;n configuradas con la opci&oacute;n <em>SameSite=None</em>, que permite que <strong>cualquier sitio web externo</strong> las env&iacute;e en solicitudes al sitio de Cuidarte Tu Salud. Combinado con la pol&iacute;tica CORS abierta, esto ampl&iacute;a significativamente el riesgo de acciones no autorizadas en nombre de usuarios leg&iacute;timos.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Cambiar la configuraci&oacute;n de SameSite a &ldquo;Strict&rdquo; o &ldquo;Lax&rdquo; para las cookies de sesi&oacute;n.</div>
                 </div>
             </div>
 
@@ -133,7 +127,6 @@
                 <div class="finding-head"><span class="sev sev-medium">Medio</span> Informaci&oacute;n interna del sitio visible en el c&oacute;digo</div>
                 <div class="finding-body">
                     <p>El c&oacute;digo fuente del sitio expone metadatos internos como la versi&oacute;n exacta del motor de renderizado de Wix (Thunderbolt v1.17110.0), identificadores internos de la cuenta, y la estructura de las APIs utilizadas. Esta informaci&oacute;n facilita el reconocimiento del sitio por parte de terceros.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> En la medida que la plataforma lo permita, minimizar la informaci&oacute;n t&eacute;cnica visible en el c&oacute;digo fuente.</div>
                 </div>
             </div>
 
@@ -141,7 +134,6 @@
                 <div class="finding-head"><span class="sev sev-medium">Medio</span> Existen p&aacute;ginas de prueba y copias visibles en el sitio</div>
                 <div class="finding-body">
                     <p>Se encontraron p&aacute;ginas con nombres como <em>&ldquo;prueba&rdquo;</em> y <em>&ldquo;copia de...&rdquo;</em> que son accesibles p&uacute;blicamente. Estas p&aacute;ginas no son parte del sitio oficial pero est&aacute;n indexadas y pueden ser encontradas por buscadores.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Eliminar o despublicar las p&aacute;ginas de prueba. Configurar las p&aacute;ginas en borrador si a&uacute;n est&aacute;n en desarrollo.</div>
                 </div>
             </div>
 
@@ -149,7 +141,6 @@
                 <div class="finding-head"><span class="sev sev-medium">Medio</span> Faltan cabeceras de seguridad adicionales</div>
                 <div class="finding-body">
                     <p>Adem&aacute;s de las protecciones ya mencionadas, el sitio carece de cabeceras para prevenir la detecci&oacute;n del tipo de archivos (MIME sniffing) y para controlar qu&eacute; informaci&oacute;n de referencia se env&iacute;a a sitios externos cuando un usuario hace click en un enlace.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Configurar las cabeceras Referrer-Policy y X-Content-Type-Options.</div>
                 </div>
             </div>
 
@@ -157,7 +148,6 @@
                 <div class="finding-head"><span class="sev sev-medium">Medio</span> El sistema de intranet vinculado tiene oportunidades de mejora</div>
                 <div class="finding-body">
                     <p>Se identific&oacute; que el sitio web contiene enlaces a sistemas internos como el <strong>sistema hospitalario (HIS)</strong> y <strong>sistemas de n&oacute;mina</strong>. Se recomienda verificar que estos sistemas no sean accesibles directamente desde Internet sin autenticaci&oacute;n, y que utilicen conexiones cifradas (HTTPS).</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Auditar la seguridad de los sistemas internos vinculados. Asegurar que todos utilicen HTTPS y requieran autenticaci&oacute;n robusta.</div>
                 </div>
             </div>
 

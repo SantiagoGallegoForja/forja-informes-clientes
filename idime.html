@@ -126,7 +126,6 @@
                 <div class="finding-body">
                     <p>Cualquier persona puede consultar la direcci&oacute;n p&uacute;blica del sitio y obtener los nombres de usuario de las cuentas que administran la p&aacute;gina web. Se encontraron <strong>2 cuentas</strong> (una de ellas con permisos de administrador principal). Adem&aacute;s, ninguna de las dos tiene activada la <strong>verificaci&oacute;n en dos pasos</strong> (un segundo c&oacute;digo de seguridad al iniciar sesi&oacute;n).</p>
                     <p>Esto significa que si alguien adivina la contrase&ntilde;a, tendr&iacute;a acceso total al sitio web.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Activar inmediatamente la verificaci&oacute;n en dos pasos para todas las cuentas de administrador. Adicionalmente, ocultar la informaci&oacute;n de usuarios para que no sea visible p&uacute;blicamente.</div>
                 </div>
             </div>
 
@@ -134,7 +133,6 @@
                 <div class="finding-head"><span class="sev sev-critical">Cr&iacute;tico</span> La p&aacute;gina de inicio de sesi&oacute;n del administrador est&aacute; abierta al p&uacute;blico</div>
                 <div class="finding-body">
                     <p>La p&aacute;gina donde los administradores ingresan su usuario y contrase&ntilde;a es accesible para cualquier persona en Internet. No tiene ninguna protecci&oacute;n adicional como un captcha (prueba de &ldquo;no soy un robot&rdquo;) ni l&iacute;mite de intentos fallidos visibles. La protecci&oacute;n reCAPTCHA del sitio solo cubre los formularios de contacto, <strong>no el inicio de sesi&oacute;n</strong>.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Cambiar la direcci&oacute;n del inicio de sesi&oacute;n por una personalizada y dif&iacute;cil de adivinar. Agregar captcha y limitar los intentos de inicio de sesi&oacute;n fallidos.</div>
                 </div>
             </div>
 
@@ -142,7 +140,6 @@
                 <div class="finding-head"><span class="sev sev-critical">Cr&iacute;tico</span> 102 archivos internos de la organizaci&oacute;n descargables por cualquier persona</div>
                 <div class="finding-body">
                     <p>Se encontraron <strong>102 archivos comprimidos (ZIP)</strong> almacenados en el sitio web que contienen documentos internos como matrices de personal, listas de empleados, actas de comit&eacute;s de seguridad laboral (COPASST), formatos de seguimiento de EPP, y actas de asociaciones de usuarios de 9 ciudades del pa&iacute;s. Estos archivos son descargables por cualquier persona sin necesidad de iniciar sesi&oacute;n.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Restringir inmediatamente el acceso a estos archivos. Moverlos a una zona protegida con contrase&ntilde;a o eliminarlos del sitio p&uacute;blico si ya no son necesarios.</div>
                 </div>
             </div>
 
@@ -150,7 +147,6 @@
                 <div class="finding-head"><span class="sev sev-critical">Cr&iacute;tico</span> Documentos con nombres y cargos de empleados visibles p&uacute;blicamente</div>
                 <div class="finding-body">
                     <p>Se encontraron <strong>m&aacute;s de 137 documentos</strong> escaneados publicados en el sitio que contienen cartas oficiales de respuesta a quejas de pacientes. Estos documentos muestran los <strong>nombres completos, cargos y sedes</strong> de empleados del departamento de Atenci&oacute;n al Usuario (SIAU) de m&uacute;ltiples ciudades. Esta informaci&oacute;n podr&iacute;a ser utilizada por terceros malintencionados para suplantar la identidad de funcionarios de IDIME.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Retirar estos documentos del sitio web p&uacute;blico. Si deben permanecer accesibles, anonimizar los datos personales de los empleados antes de publicarlos.</div>
                 </div>
             </div>
 
@@ -166,7 +162,6 @@
                 <div class="finding-head"><span class="sev sev-high">Alto</span> El sitio puede ser embebido por p&aacute;ginas fraudulentas</div>
                 <div class="finding-body">
                     <p>El sitio web no tiene protecci&oacute;n contra una t&eacute;cnica llamada <em>&ldquo;clickjacking&rdquo;</em>, que consiste en mostrar su p&aacute;gina de forma invisible dentro de otro sitio web malicioso. Un atacante podr&iacute;a colocar botones falsos encima de los formularios reales de IDIME, enga&ntilde;ando a los usuarios para que env&iacute;en datos sin darse cuenta.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Agregar las cabeceras de seguridad X-Frame-Options y Content-Security-Policy en el servidor web.</div>
                 </div>
             </div>
 
@@ -174,7 +169,6 @@
                 <div class="finding-head"><span class="sev sev-high">Alto</span> El portal de resultados m&eacute;dicos tiene un problema con su certificado de seguridad</div>
                 <div class="finding-body">
                     <p>El portal donde los pacientes consultan sus resultados m&eacute;dicos (<em>entregaresultados.net</em>) tiene un <strong>certificado de seguridad incompleto</strong>. Esto significa que los navegadores pueden mostrar advertencias de seguridad a los pacientes, y en el peor caso, la informaci&oacute;n m&eacute;dica podr&iacute;a ser interceptada en redes p&uacute;blicas (como WiFi de cafeter&iacute;as o aeropuertos).</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Solicitar al proveedor del portal de resultados que instale correctamente la cadena completa de certificados SSL.</div>
                 </div>
             </div>
 
@@ -182,7 +176,6 @@
                 <div class="finding-head"><span class="sev sev-high">Alto</span> Formularios de PQRSF recopilan datos sensibles que requieren protecci&oacute;n adicional</div>
                 <div class="finding-body">
                     <p>Los formularios donde los usuarios presentan quejas y reclamos (PQRSF) recopilan informaci&oacute;n muy sensible: n&uacute;meros de c&eacute;dula, condici&oacute;n de discapacidad, grupo &eacute;tnico, poblaci&oacute;n vulnerable, y descripciones de incidentes m&eacute;dicos. Estos datos est&aacute;n protegidos por la <strong>Ley 1581 de 2012</strong> y requieren medidas de seguridad reforzadas.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Verificar que los archivos adjuntos se validen correctamente en el servidor (no solo en el navegador). Implementar cifrado adicional para la transmisi&oacute;n de estos datos.</div>
                 </div>
             </div>
 
@@ -190,7 +183,6 @@
                 <div class="finding-head"><span class="sev sev-high">Alto</span> Faltan protecciones est&aacute;ndar de seguridad web</div>
                 <div class="finding-body">
                     <p>El sitio web carece de varias protecciones de seguridad que son est&aacute;ndar en la industria: no fuerza el uso de conexi&oacute;n segura (HTTPS) en todas las visitas, y le faltan 5 de 7 cabeceras de seguridad recomendadas. Esto es como tener una puerta con cerradura pero sin pestillo ni cadena.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Configurar las cabeceras de seguridad HSTS, CSP, X-Frame-Options, Referrer-Policy y Permissions-Policy en el servidor.</div>
                 </div>
             </div>
 
@@ -198,7 +190,6 @@
                 <div class="finding-head"><span class="sev sev-high">Alto</span> M&aacute;s de 40 plantillas m&eacute;dicas de diagn&oacute;stico descargables</div>
                 <div class="finding-body">
                     <p>Se encuentran p&uacute;blicamente accesibles <strong>m&aacute;s de 40 plantillas profesionales</strong> de reportes m&eacute;dicos (ecograf&iacute;a, mamograf&iacute;a, radiolog&iacute;a, doppler), incluyendo los formatos oficiales que utiliza IDIME. Estas plantillas podr&iacute;an ser utilizadas por terceros para <strong>falsificar resultados de ex&aacute;menes m&eacute;dicos</strong> con la apariencia de documentos leg&iacute;timos de IDIME.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Restringir el acceso a estas plantillas. Si son para uso de profesionales, colocarlas en una secci&oacute;n protegida con contrase&ntilde;a.</div>
                 </div>
             </div>
 
@@ -214,7 +205,6 @@
                 <div class="finding-head"><span class="sev sev-medium">Medio</span> La versi&oacute;n del sistema de gesti&oacute;n web est&aacute; desactualizada</div>
                 <div class="finding-body">
                     <p>El sitio utiliza <strong>WordPress versi&oacute;n 6.3.8</strong>, mientras que la versi&oacute;n actual es 6.7. Usar una versi&oacute;n anterior significa que correcciones de seguridad importantes no est&aacute;n aplicadas, dejando el sitio expuesto a vulnerabilidades ya conocidas y documentadas.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Actualizar WordPress a la &uacute;ltima versi&oacute;n estable. Activar las actualizaciones autom&aacute;ticas de seguridad.</div>
                 </div>
             </div>
 
@@ -222,7 +212,6 @@
                 <div class="finding-head"><span class="sev sev-medium">Medio</span> Un complemento del sitio tiene historial de problemas de seguridad</div>
                 <div class="finding-body">
                     <p>El complemento <em>Slider Revolution</em> (usado para las animaciones del sitio) tiene un historial extenso de vulnerabilidades de seguridad graves. Sin conocer la versi&oacute;n exacta instalada, existe un riesgo potencial que debe verificarse.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Verificar la versi&oacute;n del complemento y actualizarla. Si no es indispensable, considerar reemplazarlo por una alternativa m&aacute;s segura.</div>
                 </div>
             </div>
 
@@ -230,7 +219,6 @@
                 <div class="finding-head"><span class="sev sev-medium">Medio</span> Se utiliza un enlace acortado en formularios de pacientes</div>
                 <div class="finding-body">
                     <p>En los formularios de seguimiento de PQRSF se utiliza un enlace acortado de un servicio externo (cutt.ly). Si ese servicio es comprometido, los pacientes podr&iacute;an ser redirigidos a una p&aacute;gina fraudulenta sin que IDIME lo sepa.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Reemplazar el enlace acortado por una direcci&oacute;n dentro del dominio idime.com.co.</div>
                 </div>
             </div>
 
@@ -238,7 +226,6 @@
                 <div class="finding-head"><span class="sev sev-medium">Medio</span> Hay una p&aacute;gina de prueba visible en el sitio en producci&oacute;n</div>
                 <div class="finding-body">
                     <p>Existe una p&aacute;gina llamada <em>&ldquo;prueba&rdquo;</em> accesible p&uacute;blicamente desde noviembre de 2022. Aunque actualmente no contiene datos sensibles, su presencia indica que se realizan pruebas directamente en el sitio que ven los usuarios, lo cual no es una pr&aacute;ctica recomendada.</p>
-                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Eliminar la p&aacute;gina de prueba del sitio en producci&oacute;n. Utilizar un entorno separado para hacer pruebas.</div>
                 </div>
             </div>
 
