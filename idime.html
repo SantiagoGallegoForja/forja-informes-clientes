@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe de Seguridad &mdash; IDIME S.A. | Forja</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        :root {
+            --bg: #fafbfc; --card: #ffffff; --border: #e2e8f0; --text: #1e293b;
+            --text-light: #64748b; --accent: #2563eb; --accent-light: #dbeafe;
+            --critical: #dc2626; --critical-bg: #fef2f2; --critical-border: #fecaca;
+            --high: #ea580c; --high-bg: #fff7ed; --high-border: #fed7aa;
+            --medium: #ca8a04; --medium-bg: #fefce8; --medium-border: #fef08a;
+            --low: #16a34a; --low-bg: #f0fdf4; --low-border: #bbf7d0;
+            --forja: #1e3a5f; --forja-light: #2563eb;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; font-size: 15px; }
+        .page { max-width: 900px; margin: 0 auto; padding: 40px 24px; }
+
+        /* Header */
+        .report-header { background: var(--forja); color: white; padding: 48px 40px; border-radius: 16px; margin-bottom: 40px; position: relative; overflow: hidden; }
+        .report-header::after { content: ''; position: absolute; top: -50%; right: -10%; width: 300px; height: 300px; background: rgba(255,255,255,0.03); border-radius: 50%; }
+        .logo { font-size: 13px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; opacity: 0.7; margin-bottom: 20px; }
+        .report-header h1 { font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+        .report-header .subtitle { font-size: 15px; opacity: 0.8; font-weight: 300; }
+        .meta-row { display: flex; gap: 32px; margin-top: 24px; flex-wrap: wrap; }
+        .meta-item-h { font-size: 13px; opacity: 0.7; }
+        .meta-item-h strong { opacity: 1; font-weight: 500; }
+
+        /* Summary cards */
+        .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 40px; }
+        .sum-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; }
+        .sum-card .num { font-size: 32px; font-weight: 700; }
+        .sum-card .lbl { font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+        .sc-crit .num { color: var(--critical); } .sc-crit { border-left: 4px solid var(--critical); }
+        .sc-high .num { color: var(--high); } .sc-high { border-left: 4px solid var(--high); }
+        .sc-med .num { color: var(--medium); } .sc-med { border-left: 4px solid var(--medium); }
+        .sc-low .num { color: var(--low); } .sc-low { border-left: 4px solid var(--low); }
+
+        /* Section */
+        .section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 24px; overflow: hidden; }
+        .section-title { padding: 20px 28px; font-size: 18px; font-weight: 600; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+        .section-body { padding: 28px; }
+
+        /* Finding */
+        .finding { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 16px; overflow: hidden; }
+        .finding:last-child { margin-bottom: 0; }
+        .finding-head { padding: 16px 20px; display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 15px; }
+        .finding-body { padding: 0 20px 20px; color: var(--text-light); font-size: 14px; line-height: 1.7; }
+        .finding-body p { margin-bottom: 10px; }
+
+        .sev { font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
+        .sev-critical { background: var(--critical-bg); color: var(--critical); border: 1px solid var(--critical-border); }
+        .sev-high { background: var(--high-bg); color: var(--high); border: 1px solid var(--high-border); }
+        .sev-medium { background: var(--medium-bg); color: var(--medium); border: 1px solid var(--medium-border); }
+        .sev-low { background: var(--low-bg); color: var(--low); border: 1px solid var(--low-border); }
+
+        .f-crit { border-left: 4px solid var(--critical); }
+        .f-high { border-left: 4px solid var(--high); }
+        .f-med { border-left: 4px solid var(--medium); }
+        .f-low { border-left: 4px solid var(--low); }
+
+        .rec { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; padding: 14px 18px; margin-top: 8px; font-size: 13px; color: #0c4a6e; }
+        .rec strong { color: #0369a1; }
+
+        /* Intro */
+        .intro { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-bottom: 24px; font-size: 14px; color: var(--text-light); }
+        .intro h3 { color: var(--text); margin-bottom: 8px; font-size: 16px; }
+
+        /* Footer */
+        .footer { text-align: center; padding: 32px; color: var(--text-light); font-size: 12px; margin-top: 40px; border-top: 1px solid var(--border); }
+        .footer .forja-name { font-weight: 700; color: var(--forja); font-size: 14px; }
+
+        @media (max-width: 700px) { .summary { grid-template-columns: repeat(2, 1fr); } .meta-row { gap: 16px; } }
+        @media print { body { font-size: 12px; } .page { padding: 0; } }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <div class="report-header">
+        <div class="logo">Forja &mdash; Ciberseguridad</div>
+        <h1>Informe de Seguridad Web</h1>
+        <div class="subtitle">Evaluaci&oacute;n de seguridad del sitio web de IDIME S.A.</div>
+        <div class="meta-row">
+            <div class="meta-item-h"><strong>Cliente:</strong> IDIME S.A.</div>
+            <div class="meta-item-h"><strong>Sitio:</strong> idime.com.co</div>
+            <div class="meta-item-h"><strong>Fecha:</strong> 7 de abril de 2026</div>
+            <div class="meta-item-h"><strong>Plataforma:</strong> WordPress</div>
+        </div>
+    </div>
+
+    <div class="intro">
+        <h3>Estimado equipo de IDIME S.A.,</h3>
+        <p>Desde <strong>Forja</strong> realizamos una revisi&oacute;n de seguridad de su sitio web <strong>idime.com.co</strong> utilizando &uacute;nicamente informaci&oacute;n de acceso p&uacute;blico, tal como lo har&iacute;a cualquier persona desde Internet. Este informe describe los hallazgos que requieren atenci&oacute;n, explicados de forma clara para facilitar la toma de decisiones. Cada hallazgo incluye una recomendaci&oacute;n de soluci&oacute;n.</p>
+    </div>
+
+    <div class="summary">
+        <div class="sum-card sc-crit"><span class="num">4</span><span class="lbl">Cr&iacute;ticos</span></div>
+        <div class="sum-card sc-high"><span class="num">5</span><span class="lbl">Altos</span></div>
+        <div class="sum-card sc-med"><span class="num">4</span><span class="lbl">Medios</span></div>
+        <div class="sum-card sc-low"><span class="num">3</span><span class="lbl">Bajos</span></div>
+    </div>
+
+    <!-- CRITICOS -->
+    <div class="section">
+        <div class="section-title"><span style="color:var(--critical);">&#9888;</span> Hallazgos Cr&iacute;ticos &mdash; Requieren acci&oacute;n inmediata</div>
+        <div class="section-body">
+
+            <div class="finding f-crit">
+                <div class="finding-head"><span class="sev sev-critical">Cr&iacute;tico</span> Las cuentas de administrador del sitio son visibles para cualquier persona</div>
+                <div class="finding-body">
+                    <p>Cualquier persona puede consultar la direcci&oacute;n p&uacute;blica del sitio y obtener los nombres de usuario de las cuentas que administran la p&aacute;gina web. Se encontraron <strong>2 cuentas</strong> (una de ellas con permisos de administrador principal). Adem&aacute;s, ninguna de las dos tiene activada la <strong>verificaci&oacute;n en dos pasos</strong> (un segundo c&oacute;digo de seguridad al iniciar sesi&oacute;n).</p>
+                    <p>Esto significa que si alguien adivina la contrase&ntilde;a, tendr&iacute;a acceso total al sitio web.</p>
+                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Activar inmediatamente la verificaci&oacute;n en dos pasos para todas las cuentas de administrador. Adicionalmente, ocultar la informaci&oacute;n de usuarios para que no sea visible p&uacute;blicamente.</div>
+                </div>
+            </div>
+
+            <div class="finding f-crit">
+                <div class="finding-head"><span class="sev sev-critical">Cr&iacute;tico</span> La p&aacute;gina de inicio de sesi&oacute;n del administrador est&aacute; abierta al p&uacute;blico</div>
+                <div class="finding-body">
+                    <p>La p&aacute;gina donde los administradores ingresan su usuario y contrase&ntilde;a es accesible para cualquier persona en Internet. No tiene ninguna protecci&oacute;n adicional como un captcha (prueba de &ldquo;no soy un robot&rdquo;) ni l&iacute;mite de intentos fallidos visibles. La protecci&oacute;n reCAPTCHA del sitio solo cubre los formularios de contacto, <strong>no el inicio de sesi&oacute;n</strong>.</p>
+                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Cambiar la direcci&oacute;n del inicio de sesi&oacute;n por una personalizada y dif&iacute;cil de adivinar. Agregar captcha y limitar los intentos de inicio de sesi&oacute;n fallidos.</div>
+                </div>
+            </div>
+
+            <div class="finding f-crit">
+                <div class="finding-head"><span class="sev sev-critical">Cr&iacute;tico</span> 102 archivos internos de la organizaci&oacute;n descargables por cualquier persona</div>
+                <div class="finding-body">
+                    <p>Se encontraron <strong>102 archivos comprimidos (ZIP)</strong> almacenados en el sitio web que contienen documentos internos como matrices de personal, listas de empleados, actas de comit&eacute;s de seguridad laboral (COPASST), formatos de seguimiento de EPP, y actas de asociaciones de usuarios de 9 ciudades del pa&iacute;s. Estos archivos son descargables por cualquier persona sin necesidad de iniciar sesi&oacute;n.</p>
+                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Restringir inmediatamente el acceso a estos archivos. Moverlos a una zona protegida con contrase&ntilde;a o eliminarlos del sitio p&uacute;blico si ya no son necesarios.</div>
+                </div>
+            </div>
+
+            <div class="finding f-crit">
+                <div class="finding-head"><span class="sev sev-critical">Cr&iacute;tico</span> Documentos con nombres y cargos de empleados visibles p&uacute;blicamente</div>
+                <div class="finding-body">
+                    <p>Se encontraron <strong>m&aacute;s de 137 documentos</strong> escaneados publicados en el sitio que contienen cartas oficiales de respuesta a quejas de pacientes. Estos documentos muestran los <strong>nombres completos, cargos y sedes</strong> de empleados del departamento de Atenci&oacute;n al Usuario (SIAU) de m&uacute;ltiples ciudades. Esta informaci&oacute;n podr&iacute;a ser utilizada por terceros malintencionados para suplantar la identidad de funcionarios de IDIME.</p>
+                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Retirar estos documentos del sitio web p&uacute;blico. Si deben permanecer accesibles, anonimizar los datos personales de los empleados antes de publicarlos.</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ALTOS -->
+    <div class="section">
+        <div class="section-title"><span style="color:var(--high);">&#9888;</span> Hallazgos Altos &mdash; Atender esta semana</div>
+        <div class="section-body">
+
+            <div class="finding f-high">
+                <div class="finding-head"><span class="sev sev-high">Alto</span> El sitio puede ser embebido por p&aacute;ginas fraudulentas</div>
+                <div class="finding-body">
+                    <p>El sitio web no tiene protecci&oacute;n contra una t&eacute;cnica llamada <em>&ldquo;clickjacking&rdquo;</em>, que consiste en mostrar su p&aacute;gina de forma invisible dentro de otro sitio web malicioso. Un atacante podr&iacute;a colocar botones falsos encima de los formularios reales de IDIME, enga&ntilde;ando a los usuarios para que env&iacute;en datos sin darse cuenta.</p>
+                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Agregar las cabeceras de seguridad X-Frame-Options y Content-Security-Policy en el servidor web.</div>
+                </div>
+            </div>
+
+            <div class="finding f-high">
+                <div class="finding-head"><span class="sev sev-high">Alto</span> El portal de resultados m&eacute;dicos tiene un problema con su certificado de seguridad</div>
+                <div class="finding-body">
+                    <p>El portal donde los pacientes consultan sus resultados m&eacute;dicos (<em>entregaresultados.net</em>) tiene un <strong>certificado de seguridad incompleto</strong>. Esto significa que los navegadores pueden mostrar advertencias de seguridad a los pacientes, y en el peor caso, la informaci&oacute;n m&eacute;dica podr&iacute;a ser interceptada en redes p&uacute;blicas (como WiFi de cafeter&iacute;as o aeropuertos).</p>
+                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Solicitar al proveedor del portal de resultados que instale correctamente la cadena completa de certificados SSL.</div>
+                </div>
+            </div>
+
+            <div class="finding f-high">
+                <div class="finding-head"><span class="sev sev-high">Alto</span> Formularios de PQRSF recopilan datos sensibles que requieren protecci&oacute;n adicional</div>
+                <div class="finding-body">
+                    <p>Los formularios donde los usuarios presentan quejas y reclamos (PQRSF) recopilan informaci&oacute;n muy sensible: n&uacute;meros de c&eacute;dula, condici&oacute;n de discapacidad, grupo &eacute;tnico, poblaci&oacute;n vulnerable, y descripciones de incidentes m&eacute;dicos. Estos datos est&aacute;n protegidos por la <strong>Ley 1581 de 2012</strong> y requieren medidas de seguridad reforzadas.</p>
+                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Verificar que los archivos adjuntos se validen correctamente en el servidor (no solo en el navegador). Implementar cifrado adicional para la transmisi&oacute;n de estos datos.</div>
+                </div>
+            </div>
+
+            <div class="finding f-high">
+                <div class="finding-head"><span class="sev sev-high">Alto</span> Faltan protecciones est&aacute;ndar de seguridad web</div>
+                <div class="finding-body">
+                    <p>El sitio web carece de varias protecciones de seguridad que son est&aacute;ndar en la industria: no fuerza el uso de conexi&oacute;n segura (HTTPS) en todas las visitas, y le faltan 5 de 7 cabeceras de seguridad recomendadas. Esto es como tener una puerta con cerradura pero sin pestillo ni cadena.</p>
+                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Configurar las cabeceras de seguridad HSTS, CSP, X-Frame-Options, Referrer-Policy y Permissions-Policy en el servidor.</div>
+                </div>
+            </div>
+
+            <div class="finding f-high">
+                <div class="finding-head"><span class="sev sev-high">Alto</span> M&aacute;s de 40 plantillas m&eacute;dicas de diagn&oacute;stico descargables</div>
+                <div class="finding-body">
+                    <p>Se encuentran p&uacute;blicamente accesibles <strong>m&aacute;s de 40 plantillas profesionales</strong> de reportes m&eacute;dicos (ecograf&iacute;a, mamograf&iacute;a, radiolog&iacute;a, doppler), incluyendo los formatos oficiales que utiliza IDIME. Estas plantillas podr&iacute;an ser utilizadas por terceros para <strong>falsificar resultados de ex&aacute;menes m&eacute;dicos</strong> con la apariencia de documentos leg&iacute;timos de IDIME.</p>
+                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Restringir el acceso a estas plantillas. Si son para uso de profesionales, colocarlas en una secci&oacute;n protegida con contrase&ntilde;a.</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MEDIOS -->
+    <div class="section">
+        <div class="section-title"><span style="color:var(--medium);">&#9432;</span> Hallazgos Medios &mdash; Atender este mes</div>
+        <div class="section-body">
+
+            <div class="finding f-med">
+                <div class="finding-head"><span class="sev sev-medium">Medio</span> La versi&oacute;n del sistema de gesti&oacute;n web est&aacute; desactualizada</div>
+                <div class="finding-body">
+                    <p>El sitio utiliza <strong>WordPress versi&oacute;n 6.3.8</strong>, mientras que la versi&oacute;n actual es 6.7. Usar una versi&oacute;n anterior significa que correcciones de seguridad importantes no est&aacute;n aplicadas, dejando el sitio expuesto a vulnerabilidades ya conocidas y documentadas.</p>
+                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Actualizar WordPress a la &uacute;ltima versi&oacute;n estable. Activar las actualizaciones autom&aacute;ticas de seguridad.</div>
+                </div>
+            </div>
+
+            <div class="finding f-med">
+                <div class="finding-head"><span class="sev sev-medium">Medio</span> Un complemento del sitio tiene historial de problemas de seguridad</div>
+                <div class="finding-body">
+                    <p>El complemento <em>Slider Revolution</em> (usado para las animaciones del sitio) tiene un historial extenso de vulnerabilidades de seguridad graves. Sin conocer la versi&oacute;n exacta instalada, existe un riesgo potencial que debe verificarse.</p>
+                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Verificar la versi&oacute;n del complemento y actualizarla. Si no es indispensable, considerar reemplazarlo por una alternativa m&aacute;s segura.</div>
+                </div>
+            </div>
+
+            <div class="finding f-med">
+                <div class="finding-head"><span class="sev sev-medium">Medio</span> Se utiliza un enlace acortado en formularios de pacientes</div>
+                <div class="finding-body">
+                    <p>En los formularios de seguimiento de PQRSF se utiliza un enlace acortado de un servicio externo (cutt.ly). Si ese servicio es comprometido, los pacientes podr&iacute;an ser redirigidos a una p&aacute;gina fraudulenta sin que IDIME lo sepa.</p>
+                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Reemplazar el enlace acortado por una direcci&oacute;n dentro del dominio idime.com.co.</div>
+                </div>
+            </div>
+
+            <div class="finding f-med">
+                <div class="finding-head"><span class="sev sev-medium">Medio</span> Hay una p&aacute;gina de prueba visible en el sitio en producci&oacute;n</div>
+                <div class="finding-body">
+                    <p>Existe una p&aacute;gina llamada <em>&ldquo;prueba&rdquo;</em> accesible p&uacute;blicamente desde noviembre de 2022. Aunque actualmente no contiene datos sensibles, su presencia indica que se realizan pruebas directamente en el sitio que ven los usuarios, lo cual no es una pr&aacute;ctica recomendada.</p>
+                    <div class="rec"><strong>Recomendaci&oacute;n:</strong> Eliminar la p&aacute;gina de prueba del sitio en producci&oacute;n. Utilizar un entorno separado para hacer pruebas.</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- BAJOS -->
+    <div class="section">
+        <div class="section-title"><span style="color:var(--low);">&#8505;</span> Hallazgos Bajos &mdash; Mejoras recomendadas</div>
+        <div class="section-body">
+
+            <div class="finding f-low">
+                <div class="finding-head"><span class="sev sev-low">Bajo</span> El directorio de autores del sitio es visible</div>
+                <div class="finding-body"><p>El mapa del sitio incluye las p&aacute;ginas de autor, lo que confirma los nombres de usuario de los administradores. Se recomienda desactivar el sitemap de usuarios.</p></div>
+            </div>
+
+            <div class="finding f-low">
+                <div class="finding-head"><span class="sev sev-low">Bajo</span> Datos residuales del tema original no fueron limpiados</div>
+                <div class="finding-body"><p>Se encontraron 27 etiquetas (tags) que corresponden al contenido de demostraci&oacute;n del tema utilizado (palabras como &ldquo;BMW&rdquo;, &ldquo;Obama&rdquo;, &ldquo;Robert De Niro&rdquo;) y que nunca fueron eliminadas. Esto indica que la configuraci&oacute;n inicial del sitio fue incompleta.</p></div>
+            </div>
+
+            <div class="finding f-low">
+                <div class="finding-head"><span class="sev sev-low">Bajo</span> Identificador de Google Analytics visible en el c&oacute;digo</div>
+                <div class="finding-body"><p>El c&oacute;digo de seguimiento de Google Analytics es visible en el c&oacute;digo fuente. Aunque esto es normal en la mayor&iacute;a de sitios web, puede utilizarse para correlacionar el sitio con otras propiedades del mismo propietario.</p></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CONTEXTO IMPORTANTE -->
+    <div class="section">
+        <div class="section-title">&#128203; Nota sobre incidentes previos</div>
+        <div class="section-body">
+            <p>Durante la revisi&oacute;n identificamos que IDIME ha emitido <strong>al menos 3 comunicados oficiales</strong> (en 2025 y 2026) alertando sobre <strong>estafas y suplantaci&oacute;n de identidad</strong> por parte de terceros que se hacen pasar por funcionarios de la instituci&oacute;n. Los hallazgos documentados en este informe &mdash;particularmente la exposici&oacute;n de nombres de empleados, cargos, plantillas de firma y canales de contacto&mdash; facilitan este tipo de fraudes. Atender estos hallazgos reducir&iacute;a significativamente el riesgo de futuras suplantaciones.</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="forja-name">Forja &mdash; Ciberseguridad</div>
+        <p style="margin-top:8px;">Informe confidencial preparado exclusivamente para IDIME S.A.<br>
+        Todos los hallazgos fueron obtenidos mediante informaci&oacute;n de acceso p&uacute;blico.<br>
+        Abril 2026</p>
+    </div>
+
+</div>
+</body>
+</html>
